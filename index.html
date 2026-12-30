@@ -1155,8 +1155,9 @@
   // Optional keyboard support (if later you add a Bluetooth switch that sends Space/Enter)
   document.addEventListener("keydown", (e) => {
     if (e.key === " " || e.key === "Enter") {
+      if (e.target.closest("button, input")) return;
       e.preventDefault();
-      select();
+      if (!e.repeat) select();
     }
   });
 
